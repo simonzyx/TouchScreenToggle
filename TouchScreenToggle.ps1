@@ -27,8 +27,8 @@
     结束后不等待按键，适合计划任务 / do not wait for a key press (for scheduled tasks)
 
 .PARAMETER InstallShortcut
-    在当前用户桌面创建一个启动本脚本的快捷方式，然后退出。
-    Create a desktop shortcut for this script, then exit.
+    在当前用户桌面创建一个双击即可开关触摸屏的快捷方式（带图标），然后退出。
+    Create a desktop shortcut that toggles the touchscreen, then exit.
 
 .PARAMETER Match
     追加自定义的设备名通配符（用于非中英文系统）。
@@ -99,10 +99,21 @@ if ($InstallShortcut) {
     $lnkPath = Join-Path $desktop '触摸屏开关.lnk'
     $shell = New-Object -ComObject WScript.Shell
     $lnk = $shell.CreateShortcut($lnkPath)
-    $lnk.TargetPath = $PSCommandPath
+    $scriptDir = Split-Path -Parent $PSCommandPath
+    # .ps1 在多数机器上没有文件关联，直接指向脚本会双击打不开；
+    # 指向同目录的 .bat 最稳，没有 .bat 时才退回脚本本身。
+    $batPath = Join-Path $scriptDir 'TouchScreenToggle.bat'
+    if (Test-Path -LiteralPath $batPath) { $lnk.TargetPath = $batPath } else { $lnk.TargetPath = $PSCommandPath }
     $lnk.Arguments = ''
-    $lnk.WorkingDirectory = Split-Path -Parent $PSCommandPath
-    $lnk.IconLocation = Join-Path (Split-Path -Parent $PSCommandPath) 'assets\touchscreen-off.ico'
+    $lnk.WorkingDirectory = $scriptDir
+    # 图标可能位于 assets\（仓库/发布包）或与脚本同目录（就地使用的副本）
+    $iconCandidates = @(
+        (Join-Path $scriptDir 'assets\touchscreen-off.ico'),
+        (Join-Path $scriptDir 'touchscreen-off.ico')
+    )
+    $icon = $iconCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if (-not $icon) { $icon = $iconCandidates[0] }
+    $lnk.IconLocation = "$icon,0"
     $lnk.Description = '一键禁用/启用触摸屏'
     $lnk.Save()
 
