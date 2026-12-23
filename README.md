@@ -1,7 +1,7 @@
 # TouchScreenToggle
 
-一键禁用 / 恢复 Windows 笔电触摸屏，专治打字时手掌压屏被当成点击导致的误选、光标乱跳。
-One-click disable / restore of your Windows laptop touchscreen, for people whose palms keep registering as taps on the panel while typing.
+一键禁用 / 恢复 Windows 笔电触摸屏，专治手掌压屏开合盖子或清洁屏幕等行为被当成点击导致的误选、光标乱跳。
+One-click disable / restore of your Windows laptop touchscreen, for people whose palms land on the panel as a click while closing the lid, cleaning the screen or typing.
 
 [中文](#中文) · [English](#english)
 
