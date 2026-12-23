@@ -1,7 +1,7 @@
 # TouchScreenToggle
 
-一键禁用 / 恢复 Windows 笔电触摸屏，专治打字时手掌、手腕误触导致的光标跳位。
-One-click disable / restore of your Windows laptop touchscreen, for people whose palms keep hijacking the cursor while typing.
+一键禁用 / 恢复 Windows 笔电触摸屏，专治打字时手掌压屏被当成点击导致的误选、光标乱跳。
+One-click disable / restore of your Windows laptop touchscreen, for people whose palms keep registering as taps on the panel while typing.
 
 [中文](#中文) · [English](#english)
 
@@ -11,7 +11,7 @@ One-click disable / restore of your Windows laptop touchscreen, for people whose
 
 ### 这个工具解决什么
 
-带触摸屏的笔电，打字时手掌蹭到屏幕，光标会跳、会误选中。Windows 11 的触摸设置里**没有**「使用鼠标时忽略触摸输入」这个开关（部分机型/版本确实缺失），所以只能从设备层面关掉。
+带触摸屏的笔电，打字时掌根压在屏幕上会被当成一次点击：光标跳到掌心落点、文字被误选、页面跟着乱滚或缩放。Windows 11 的触摸设置里**没有**「使用鼠标时忽略触摸输入」这个开关（部分机型/版本确实缺失），所以只能从设备层面关掉。
 
 手动关要天天进设备管理器点三下，还不能忘。本项目把它变成一次双击。
 
@@ -122,7 +122,7 @@ MIT License © 2026 simonzyx · <https://github.com/simonzyx>
 
 ### What it solves
 
-On a touchscreen laptop, palms brushing the panel move the cursor or select text while typing. Windows 11 on many machines has no "ignore touch input when I'm using a mouse" option, so the only reliable route is disabling the device itself.
+On a touchscreen laptop, a palm resting on the panel registers as a tap mid-sentence: the caret jumps to where the palm landed, text gets selected, and the page scrolls or zooms. Windows 11 on many machines has no "ignore touch input when I'm using a mouse" option, so the only reliable route is disabling the device itself.
 
 Doing that by hand means three clicks in Device Manager, every single time. This script makes it one double-click.
 
