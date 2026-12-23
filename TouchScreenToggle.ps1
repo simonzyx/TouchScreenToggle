@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
-    一键开关 Windows 笔电触摸屏（禁用 / 启用），防止打字时手掌误触。
-    Toggle a Windows laptop touchscreen on/off to stop palm mis-touches while typing.
+    一键开关 Windows 笔电触摸屏（禁用 / 启用），避免手掌压屏被当成误点击。
+    Toggle a Windows laptop touchscreen on/off to stop palms from registering as stray taps.
 
 .DESCRIPTION
     设备管理器里，同一块触摸屏常常会显示成多个同名的「符合 HID 标准的触摸屏」
