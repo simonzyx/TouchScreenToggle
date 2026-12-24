@@ -116,6 +116,8 @@ One-click disable / restore of your Windows laptop touchscreen, for people whose
 
 MIT License © 2026 simonzyx · <https://github.com/simonzyx>
 
+协议覆盖仓库里的代码与脚本；`assets/` 下的图标随本项目一起分发时可直接使用，但请不要把它当作你自有产品或品牌的 logo。
+
 ---
 
 ## English
@@ -213,3 +215,5 @@ No usernames, local paths or device IDs are hard-coded; IDs are read at runtime,
 ### License & author
 
 MIT License © 2026 simonzyx · <https://github.com/simonzyx>
+
+The license covers the code and scripts. The artwork under `assets/` may be redistributed along with this project, but please don't use it as the logo of your own product or brand.
